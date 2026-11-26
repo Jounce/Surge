@@ -795,11 +795,16 @@ Matrix-specific functions & operators
 Fast fourier transform functions & operators
 </summary>
 
-### [Fast Fourier Transform](https://en.wikipedia.org/wiki/Convolution)
+### [Fast Fourier Transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform)
 
 | Arguments | Function | In-Place Function | Operator | In-Place Operator |
 |-----------|----------|-------------------|----------|-------------------|
 | `(Array)` | `fft`    | n/a               | n/a      | n/a               |
+
+`fft` uses a radix-2 transform,
+so the length of the input array must be a power of two (1, 2, 4, 8, ...).
+For other lengths, `fft` stops with a precondition failure.
+Pad the input with zeros to the next power of two if necessary.
 
 ### [Convolution](https://en.wikipedia.org/wiki/Convolution)
 
