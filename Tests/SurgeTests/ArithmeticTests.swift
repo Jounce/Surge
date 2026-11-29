@@ -347,6 +347,54 @@ class ArithmeticTests: XCTestCase {
         XCTAssertEqual(actual, expected, accuracy: 1e-8)
     }
 
+    // MARK: - Square Root
+
+    func test_sqrt_array_float() {
+        typealias Scalar = Float
+
+        let lhs: [Scalar] = .monotonicNormalized()
+        let actual = Surge.sqrt(lhs)
+
+        let expected = lhs.map { sqrt($0) }
+
+        XCTAssertEqual(actual, expected, accuracy: Float.ulpOfOne)
+    }
+
+    func test_sqrt_array_double() {
+        typealias Scalar = Double
+
+        let lhs: [Scalar] = .monotonicNormalized()
+        let actual = Surge.sqrt(lhs)
+
+        let expected = lhs.map { sqrt($0) }
+
+        XCTAssertEqual(actual, expected, accuracy: 1e-8)
+    }
+
+    func test_sqrt_into_array_float() {
+        typealias Scalar = Float
+
+        let lhs: [Scalar] = .monotonicNormalized()
+        var actual = [Scalar](repeating: 0, count: lhs.count)
+        Surge.sqrt(lhs, into: &actual)
+
+        let expected = lhs.map { sqrt($0) }
+
+        XCTAssertEqual(actual, expected, accuracy: Float.ulpOfOne)
+    }
+
+    func test_sqrt_into_array_double() {
+        typealias Scalar = Double
+
+        let lhs: [Scalar] = .monotonicNormalized()
+        var actual = [Scalar](repeating: 0, count: lhs.count)
+        Surge.sqrt(lhs, into: &actual)
+
+        let expected = lhs.map { sqrt($0) }
+
+        XCTAssertEqual(actual, expected, accuracy: 1e-8)
+    }
+
     // MARK: - Square Root: In Place
 
     func test_sqrt_in_place_array_float() {
