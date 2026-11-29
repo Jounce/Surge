@@ -724,6 +724,7 @@ public func sqrt<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Ele
 /// Elemen-wise square root with custom output storage.
 ///
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use `sqrt(_:)` instead; this variant will be removed in the next major release.")
 public func sqrt<MI: UnsafeMemoryAccessible, MO>(_ lhs: MI, into results: inout MO) where MO: UnsafeMutableMemoryAccessible, MI.Element == Float, MO.Element == Float {
     return lhs.withUnsafeMemory { lm in
         results.withUnsafeMutableMemory { rm in
@@ -737,6 +738,7 @@ public func sqrt<MI: UnsafeMemoryAccessible, MO>(_ lhs: MI, into results: inout 
 /// Elemen-wise square root with custom output storage.
 ///
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use `sqrt(_:)` instead; this variant will be removed in the next major release.")
 public func sqrt<MI: UnsafeMemoryAccessible, MO>(_ lhs: MI, into results: inout MO) where MO: UnsafeMutableMemoryAccessible, MI.Element == Double, MO.Element == Double {
     return lhs.withUnsafeMemory { lm in
         results.withUnsafeMutableMemory { rm in
