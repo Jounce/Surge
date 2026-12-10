@@ -1,5 +1,28 @@
 # Surge
 
+> [!IMPORTANT]
+> Surge is no longer maintained, and this repository is archived.
+> [2.4.0](https://github.com/Jounce/Surge/releases/tag/2.4.0) is the final release.
+>
+> Accelerate now has Swift APIs for almost everything Surge does.
+> Here's where to look:
+>
+> | Surge | Accelerate |
+> | --- | --- |
+> | `add`, `sub`, `mul`, `div` | `vDSP.add`, `vDSP.subtract`, `vDSP.multiply`, `vDSP.divide` |
+> | `sum`, `mean`, `max`, `min`, `sumsq`, `measq`, `rmsq` | `vDSP.sum`, `vDSP.mean`, `vDSP.maximum`, `vDSP.minimum`, `vDSP.sumOfSquares`, `vDSP.meanSquare`, `vDSP.rootMeanSquare` |
+> | `dot`, `distSq` | `vDSP.dot`, `vDSP.distanceSquared` |
+> | `sqrt`, `exp`, `log`, `pow`, `sin`, `cos`, `tan`, and the other math functions | `vForce.sqrt`, `vForce.exp`, `vForce.log`, `vForce.pow`, `vForce.sin`, `vForce.cos`, `vForce.tan`, and so on |
+> | `floor`, `ceil`, `round`, `trunc`, `rec`, `abs` | `vForce.floor`, `vForce.ceil`, `vForce.nearestInteger`, `vForce.trunc`, `vForce.reciprocal`, `vDSP.absolute` |
+> | `clip`, `threshold` | `vDSP.clip`, `vDSP.threshold` (Surge's `threshold` rounded its values instead, so results differ) |
+> | `conv`, `xcorr` | `vDSP.convolve`, `vDSP.correlate`, which return fewer elements |
+> | `fft` | `vDSP.FFT`; `vDSP.DiscreteFourierTransform` also takes some lengths that aren't a power of two |
+>
+> Most of these APIs need macOS 10.15, iOS 13, tvOS 13, or watchOS 6, or later;
+> `vForce.log` needs macOS 11 and `vDSP.DiscreteFourierTransform` needs macOS 12.
+> The deprecation warnings in 2.4.0 name each replacement.
+> For `Matrix` and linear algebra, take a look at [LASwift](https://github.com/AlexanderTar/LASwift).
+
 [![Build Status][build status badge]][build status]
 [![License][license badge]][license]
 ![CocoaPods platforms][cocoapods platforms badge]
