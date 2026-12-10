@@ -50,7 +50,7 @@ To use [Swift Package Manager](https://swift.org/package-manager/) add Surge to 
 let package = Package(
     name: "myproject",
     dependencies: [
-        .package(url: "https://github.com/Jounce/Surge.git", .upToNextMajor(from: "2.3.2")),
+        .package(url: "https://github.com/Jounce/Surge.git", .upToNextMajor(from: "2.4.0")),
     ],
     targets: [
         .target(
