@@ -29,10 +29,12 @@ func withArray<T, S>(from sequence: S, _ closure: (inout [T]) -> ()) -> [T] wher
 
 // MARK: - Addition
 
+@available(*, deprecated, message: "Use vDSP.add(_:_:) from Accelerate, with the scalar as the first argument.")
 public func add<L>(_ lhs: L, _ rhs: Float) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { addInPlace(&$0, rhs) }
 }
 
+@available(*, deprecated, message: "Use vDSP.add(_:_:) from Accelerate, with the scalar as the first argument.")
 public func add<L>(_ lhs: L, _ rhs: Double) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { addInPlace(&$0, rhs) }
 }
@@ -73,10 +75,12 @@ public func += <L>(lhs: inout L, rhs: Double) where L: UnsafeMutableMemoryAccess
 
 // MARK: - Element-wise Addition
 
+@available(*, deprecated, message: "Use vDSP.add(_:_:) from Accelerate.")
 public func add<L, R>(_ lhs: L, _ rhs: R) -> [Float] where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Float, R.Element == Float {
     return elmuladd(lhs, rhs, 1.0)
 }
 
+@available(*, deprecated, message: "Use vDSP.add(_:_:) from Accelerate.")
 public func add<L, R>(_ lhs: L, _ rhs: R) -> [Double] where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Double, R.Element == Double {
     return elmuladd(lhs, rhs, 1.0)
 }
@@ -145,10 +149,12 @@ public func -= <L>(lhs: inout L, rhs: Double) where L: UnsafeMutableMemoryAccess
 
 // MARK: - Element-wise Subtraction
 
+@available(*, deprecated, message: "Use vDSP.subtract(_:_:) from Accelerate.")
 public func sub<L, R>(_ lhs: L, _ rhs: R) -> [Float] where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Float, R.Element == Float {
     return elmuladd(lhs, rhs, -1.0)
 }
 
+@available(*, deprecated, message: "Use vDSP.subtract(_:_:) from Accelerate.")
 public func sub<L, R>(_ lhs: L, _ rhs: R) -> [Double] where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Double, R.Element == Double {
     return elmuladd(lhs, rhs, -1.0)
 }
@@ -211,10 +217,12 @@ func elmuladdInPlace<L, R>(_ lhs: inout L, _ rhs: R, _ alpha: Double) where L: U
 
 // MARK: - Multiplication
 
+@available(*, deprecated, message: "Use vDSP.multiply(_:_:) from Accelerate, with the scalar as the first argument.")
 public func mul<L>(_ lhs: L, _ rhs: Float) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { mulInPlace(&$0, rhs) }
 }
 
+@available(*, deprecated, message: "Use vDSP.multiply(_:_:) from Accelerate, with the scalar as the first argument.")
 public func mul<L>(_ lhs: L, _ rhs: Double) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { mulInPlace(&$0, rhs) }
 }
@@ -253,10 +261,12 @@ public func *= <L>(lhs: inout L, rhs: Double) where L: UnsafeMutableMemoryAccess
 
 // MARK: - Element-wise Multiplication
 
+@available(*, deprecated, message: "Use vDSP.multiply(_:_:) from Accelerate.")
 public func elmul<L, R>(_ lhs: L, _ rhs: R) -> [Float] where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Float, R.Element == Float {
     return withArray(from: lhs) { elmulInPlace(&$0, rhs) }
 }
 
+@available(*, deprecated, message: "Use vDSP.multiply(_:_:) from Accelerate.")
 public func elmul<L, R>(_ lhs: L, _ rhs: R) -> [Double] where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Double, R.Element == Double {
     return withArray(from: lhs) { elmulInPlace(&$0, rhs) }
 }
@@ -299,10 +309,12 @@ public func .*= <L, R>(lhs: inout L, rhs: R) where L: UnsafeMutableMemoryAccessi
 
 // MARK: - Division
 
+@available(*, deprecated, message: "Use vDSP.divide(_:_:) from Accelerate.")
 public func div<L>(_ lhs: L, _ rhs: Float) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { divInPlace(&$0, rhs) }
 }
 
+@available(*, deprecated, message: "Use vDSP.divide(_:_:) from Accelerate.")
 public func div<L>(_ lhs: L, _ rhs: Double) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { divInPlace(&$0, rhs) }
 }
@@ -341,10 +353,12 @@ public func /= <L>(lhs: inout L, rhs: Double) where L: UnsafeMutableMemoryAccess
 
 // MARK: - Element-wise Division
 
+@available(*, deprecated, message: "Use vDSP.divide(_:_:) from Accelerate.")
 public func div<L, R>(_ lhs: L, _ rhs: R) -> [Float] where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Float, R.Element == Float {
     return withArray(from: lhs) { eldivInPlace(&$0, rhs) }
 }
 
+@available(*, deprecated, message: "Use vDSP.divide(_:_:) from Accelerate.")
 public func div<L, R>(_ lhs: L, _ rhs: R) -> [Double] where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Double, R.Element == Double {
     return withArray(from: lhs) { eldivInPlace(&$0, rhs) }
 }
@@ -438,11 +452,13 @@ public func .%= <L>(lhs: inout L, rhs: Double) where L: UnsafeMutableMemoryAcces
 // MARK: - Element-wise Modulo
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.truncatingRemainder(dividends:divisors:) from Accelerate.")
 public func mod<L, R>(_ lhs: L, _ rhs: R) -> [Float] where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Float, R.Element == Float {
     return withArray(from: lhs) { elmodInPlace(&$0, rhs) }
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.truncatingRemainder(dividends:divisors:) from Accelerate.")
 public func mod<L, R>(_ lhs: L, _ rhs: R) -> [Double] where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Double, R.Element == Double {
     return withArray(from: lhs) { elmodInPlace(&$0, rhs) }
 }
@@ -490,11 +506,13 @@ public func .%= <L, R>(lhs: inout L, rhs: R) where L: UnsafeMutableMemoryAccessi
 // MARK: - Remainder
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.remainder(dividends:divisors:) from Accelerate.")
 public func remainder<L, R>(_ lhs: L, _ rhs: R) -> [Float] where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Float, R.Element == Float {
     return withArray(from: lhs) { remainderInPlace(&$0, rhs) }
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.remainder(dividends:divisors:) from Accelerate.")
 public func remainder<L, R>(_ lhs: L, _ rhs: R) -> [Double] where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Double, R.Element == Double {
     return withArray(from: lhs) { remainderInPlace(&$0, rhs) }
 }
@@ -526,11 +544,13 @@ func remainderInPlace<L, R>(_ lhs: inout L, _ rhs: R) where L: UnsafeMutableMemo
 // MARK: - Exponential
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.exp(_:) from Accelerate.")
 public func exp<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { expInPlace(&$0) }
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.exp(_:) from Accelerate.")
 public func exp<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { expInPlace(&$0) }
 }
@@ -558,11 +578,13 @@ func expInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.Ele
 // MARK: - Square Exponentiation
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.exp2(_:) from Accelerate.")
 public func exp2<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { exp2InPlace(&$0) }
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.exp2(_:) from Accelerate.")
 public func exp2<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { exp2InPlace(&$0) }
 }
@@ -590,11 +612,13 @@ func exp2InPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 // MARK: - Power
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.pow(bases:exponents:) from Accelerate.")
 public func pow<L, R>(_ lhs: L, _ rhs: R) -> [Float] where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Float, R.Element == Float {
     return withArray(from: lhs) { powInPlace(&$0, rhs) }
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.pow(bases:exponents:) from Accelerate.")
 public func pow<L, R>(_ lhs: L, _ rhs: R) -> [Double] where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Double, R.Element == Double {
     return withArray(from: lhs) { powInPlace(&$0, rhs) }
 }
@@ -683,10 +707,12 @@ public func .**= <L, R>(lhs: inout L, rhs: R) where L: UnsafeMutableMemoryAccess
 
 // MARK: - Square
 
+@available(*, deprecated, message: "Use vDSP.square(_:) from Accelerate.")
 public func sq<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { sqInPlace(&$0) }
 }
 
+@available(*, deprecated, message: "Use vDSP.square(_:) from Accelerate.")
 public func sq<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { sqInPlace(&$0) }
 }
@@ -710,6 +736,7 @@ func sqInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.Elem
 /// Elemen-wise square root.
 ///
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.sqrt(_:) from Accelerate.")
 public func sqrt<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { sqrtInPlace(&$0) }
 }
@@ -717,6 +744,7 @@ public func sqrt<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Elem
 /// Elemen-wise square root.
 ///
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.sqrt(_:) from Accelerate.")
 public func sqrt<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { sqrtInPlace(&$0) }
 }
@@ -724,6 +752,7 @@ public func sqrt<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Ele
 /// Elemen-wise square root with custom output storage.
 ///
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.sqrt(_:result:) from Accelerate.")
 public func sqrt<MI: UnsafeMemoryAccessible, MO>(_ lhs: MI, into results: inout MO) where MO: UnsafeMutableMemoryAccessible, MI.Element == Float, MO.Element == Float {
     return lhs.withUnsafeMemory { lm in
         results.withUnsafeMutableMemory { rm in
@@ -737,6 +766,7 @@ public func sqrt<MI: UnsafeMemoryAccessible, MO>(_ lhs: MI, into results: inout 
 /// Elemen-wise square root with custom output storage.
 ///
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.sqrt(_:result:) from Accelerate.")
 public func sqrt<MI: UnsafeMemoryAccessible, MO>(_ lhs: MI, into results: inout MO) where MO: UnsafeMutableMemoryAccessible, MI.Element == Double, MO.Element == Double {
     return lhs.withUnsafeMemory { lm in
         results.withUnsafeMutableMemory { rm in
@@ -773,6 +803,7 @@ func sqrtInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 
 // MARK: - Dot Product
 
+@available(*, deprecated, message: "Use vDSP.dot(_:_:) from Accelerate.")
 public func dot<L, R>(_ lhs: L, _ rhs: R) -> Float where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Float, R.Element == Float {
     return withUnsafeMemory(lhs, rhs) { lm, rm in
         precondition(lm.count == rm.count, "Vectors must have equal count")
@@ -784,6 +815,7 @@ public func dot<L, R>(_ lhs: L, _ rhs: R) -> Float where L: UnsafeMemoryAccessib
     }
 }
 
+@available(*, deprecated, message: "Use vDSP.dot(_:_:) from Accelerate.")
 public func dot<L, R>(_ lhs: L, _ rhs: R) -> Double where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Double, R.Element == Double {
     return withUnsafeMemory(lhs, rhs) { lm, rm in
         precondition(lm.count == rm.count, "Vectors must have equal count")
@@ -817,6 +849,7 @@ public func dist<L, R>(_ lhs: L, _ rhs: R) -> Double where L: UnsafeMemoryAccess
 
 // MARK: - Distance Squared
 
+@available(*, deprecated, message: "Use vDSP.distanceSquared(_:_:) from Accelerate.")
 public func distSq<L, R>(_ lhs: L, _ rhs: R) -> Float where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Float, R.Element == Float {
     precondition(lhs.count == rhs.count, "Vectors must have equal count")
     var partialDistancesSquared = lhs .- rhs
@@ -824,6 +857,7 @@ public func distSq<L, R>(_ lhs: L, _ rhs: R) -> Float where L: UnsafeMemoryAcces
     return sum(partialDistancesSquared)
 }
 
+@available(*, deprecated, message: "Use vDSP.distanceSquared(_:_:) from Accelerate.")
 public func distSq<L, R>(_ lhs: L, _ rhs: R) -> Double where L: UnsafeMemoryAccessible, R: UnsafeMemoryAccessible, L.Element == Double, R.Element == Double {
     precondition(lhs.count == rhs.count, "Vectors must have equal count")
     var partialDistancesSquared = lhs .- rhs

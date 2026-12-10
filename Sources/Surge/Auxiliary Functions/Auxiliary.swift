@@ -25,6 +25,7 @@ import Accelerate
 /// Elemen-wise absolute value.
 ///
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vDSP.absolute(_:) from Accelerate.")
 public func abs<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { absInPlace(&$0) }
 }
@@ -39,6 +40,7 @@ func absInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.Ele
 /// Elemen-wise absolute value.
 ///
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vDSP.absolute(_:) from Accelerate.")
 public func abs<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { absInPlace(&$0) }
 }
@@ -55,6 +57,7 @@ func absInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.Ele
 /// Elemen-wise floor.
 ///
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.floor(_:) from Accelerate.")
 public func floor<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { floorInPlace(&$0) }
 }
@@ -69,6 +72,7 @@ func floorInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.E
 /// Elemen-wise floor.
 ///
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.floor(_:) from Accelerate.")
 public func floor<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { floorInPlace(&$0) }
 }
@@ -85,6 +89,7 @@ func floorInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.E
 /// Elemen-wise ceiling.
 ///
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.ceil(_:) from Accelerate.")
 public func ceil<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { ceilInPlace(&$0) }
 }
@@ -99,6 +104,7 @@ func ceilInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 /// Elemen-wise ceiling.
 ///
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.ceil(_:) from Accelerate.")
 public func ceil<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { ceilInPlace(&$0) }
 }
@@ -112,6 +118,7 @@ func ceilInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 
 // MARK: - Clip
 
+@available(*, deprecated, message: "Use vDSP.clip(_:to:) from Accelerate.")
 public func clip<L>(_ lhs: L, low: Float, high: Float) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { clipInPlace(&$0, low: low, high: high) }
 }
@@ -127,6 +134,7 @@ func clipInPlace<L>(_ lhs: inout L, low: Float, high: Float) where L: UnsafeMuta
     }
 }
 
+@available(*, deprecated, message: "Use vDSP.clip(_:to:) from Accelerate.")
 public func clip<L>(_ lhs: L, low: Double, high: Double) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { clipInPlace(&$0, low: low, high: high) }
 }
@@ -145,6 +153,7 @@ func clipInPlace<L>(_ lhs: inout L, low: Double, high: Double) where L: UnsafeMu
 // MARK: - Copy Sign
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.copysign(magnitudes:signs:) from Accelerate.")
 public func copysign<S, M>(sign: S, magnitude: M) -> [Float] where S: UnsafeMemoryAccessible, M: UnsafeMemoryAccessible, S.Element == Float, M.Element == Float {
     return withArray(from: magnitude) { copysignInPlace(&$0, sign) }
 }
@@ -159,6 +168,7 @@ func copysignInPlace<L, R>(_ lhs: inout L, _ rhs: R) where L: UnsafeMutableMemor
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.copysign(magnitudes:signs:) from Accelerate.")
 public func copysign<S, M>(sign: S, magnitude: M) -> [Double] where S: UnsafeMemoryAccessible, M: UnsafeMemoryAccessible, S.Element == Double, M.Element == Double {
     return withArray(from: magnitude) { copysignInPlace(&$0, sign) }
 }
@@ -174,6 +184,7 @@ func copysignInPlace<L, R>(_ lhs: inout L, _ rhs: R) where L: UnsafeMutableMemor
 
 // MARK: - Negate
 
+@available(*, deprecated, message: "Use vDSP.negative(_:) from Accelerate.")
 public func neg<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { negInPlace(&$0) }
 }
@@ -185,6 +196,7 @@ func negInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.Ele
     }
 }
 
+@available(*, deprecated, message: "Use vDSP.negative(_:) from Accelerate.")
 public func neg<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { negInPlace(&$0) }
 }
@@ -199,6 +211,7 @@ func negInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.Ele
 // MARK: - Reciprocal
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.reciprocal(_:) from Accelerate.")
 public func rec<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { recInPlace(&$0) }
 }
@@ -211,6 +224,7 @@ func recInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.Ele
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.reciprocal(_:) from Accelerate.")
 public func rec<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { recInPlace(&$0) }
 }
@@ -225,6 +239,7 @@ func recInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.Ele
 // MARK: - Round
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.nearestInteger(_:) from Accelerate.")
 public func round<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { roundInPlace(&$0) }
 }
@@ -237,6 +252,7 @@ func roundInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.E
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.nearestInteger(_:) from Accelerate.")
 public func round<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { roundInPlace(&$0) }
 }
@@ -250,6 +266,7 @@ func roundInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.E
 
 // MARK: - Threshold
 
+@available(*, deprecated, message: "Use vDSP.threshold(_:to:with:) from Accelerate, with the .clampToThreshold rule.")
 public func threshold<L>(_ lhs: L, low: Float) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { roundInPlace(&$0) }
 }
@@ -262,6 +279,7 @@ func thresholdInPlace<L>(_ lhs: inout L, low: Float) where L: UnsafeMutableMemor
     }
 }
 
+@available(*, deprecated, message: "Use vDSP.threshold(_:to:with:) from Accelerate, with the .clampToThreshold rule.")
 public func threshold<L>(_ lhs: L, low: Double) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { roundInPlace(&$0) }
 }
@@ -277,6 +295,7 @@ func thresholdInPlace<L>(_ lhs: inout L, low: Double) where L: UnsafeMutableMemo
 // MARK: - Truncate
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.trunc(_:) from Accelerate.")
 public func trunc<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { truncInPlace(&$0) }
 }
@@ -289,6 +308,7 @@ func truncInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.E
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.trunc(_:) from Accelerate.")
 public func trunc<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { truncInPlace(&$0) }
 }
