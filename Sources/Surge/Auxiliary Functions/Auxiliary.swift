@@ -266,7 +266,7 @@ func roundInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.E
 
 // MARK: - Threshold
 
-@available(*, deprecated, message: "Use vDSP.threshold(_:to:with:) from Accelerate, with the .clampToThreshold rule.")
+@available(*, deprecated, message: "Use vDSP.threshold(_:to:with:) from Accelerate, with the .clampToThreshold rule. Surge's threshold rounded its values instead of applying the threshold, so results from vDSP.threshold differ.")
 public func threshold<L>(_ lhs: L, low: Float) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { roundInPlace(&$0) }
 }
@@ -279,7 +279,7 @@ func thresholdInPlace<L>(_ lhs: inout L, low: Float) where L: UnsafeMutableMemor
     }
 }
 
-@available(*, deprecated, message: "Use vDSP.threshold(_:to:with:) from Accelerate, with the .clampToThreshold rule.")
+@available(*, deprecated, message: "Use vDSP.threshold(_:to:with:) from Accelerate, with the .clampToThreshold rule. Surge's threshold rounded its values instead of applying the threshold, so results from vDSP.threshold differ.")
 public func threshold<L>(_ lhs: L, low: Double) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { roundInPlace(&$0) }
 }
