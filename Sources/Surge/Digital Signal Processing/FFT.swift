@@ -22,6 +22,20 @@ import Accelerate
 
 // MARK: - Fast Fourier Transform
 
+/// Computes the normalized magnitudes of the discrete Fourier transform of `input`.
+///
+/// - Important: This function processes only the first power-of-two samples of `input`.
+///   For an input of `n` samples, it transforms the first `2^floor(log2(n))` samples
+///   and ignores the remaining samples in the transform.
+///   For example, it transforms only the first 8 samples of a 10-sample input.
+///   The result still has `n` elements:
+///   the elements after the power-of-two prefix contain the absolute values
+///   of the untransformed input samples.
+///   All elements are scaled by `2 / n`, where `n` is the full input count.
+///   To transform the full input, pad it with zeros to a power-of-two length.
+///
+/// - Parameter input: The real-valued samples to transform.
+/// - Returns: An array of `n` elements, as described above.
 public func fft(_ input: [Float]) -> [Float] {
     var real = [Float](input)
     var imaginary = [Float](repeating: 0.0, count: input.count)
@@ -59,6 +73,20 @@ public func fft(_ input: [Float]) -> [Float] {
     }
 }
 
+/// Computes the normalized magnitudes of the discrete Fourier transform of `input`.
+///
+/// - Important: This function processes only the first power-of-two samples of `input`.
+///   For an input of `n` samples, it transforms the first `2^floor(log2(n))` samples
+///   and ignores the remaining samples in the transform.
+///   For example, it transforms only the first 8 samples of a 10-sample input.
+///   The result still has `n` elements:
+///   the elements after the power-of-two prefix contain the absolute values
+///   of the untransformed input samples.
+///   All elements are scaled by `2 / n`, where `n` is the full input count.
+///   To transform the full input, pad it with zeros to a power-of-two length.
+///
+/// - Parameter input: The real-valued samples to transform.
+/// - Returns: An array of `n` elements, as described above.
 public func fft(_ input: [Double]) -> [Double] {
     var real = [Double](input)
     var imaginary = [Double](repeating: 0.0, count: input.count)
