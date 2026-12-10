@@ -226,7 +226,11 @@ class AuxiliaryTests: XCTestCase {
 
         let expected = lhs.map { 1.0 / $0 }
 
-        XCTAssertEqual(actual, expected, accuracy: 1e-8)
+        // Accelerate's vectorized results can differ from the correctly
+        // rounded value by one unit in the last place (one Float step).
+        for (actualValue, expectedValue) in zip(actual, expected) {
+            XCTAssertEqual(actualValue, expectedValue, accuracy: expectedValue.ulp)
+        }
     }
 
     // MARK: - Round: In Place

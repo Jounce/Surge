@@ -23,6 +23,7 @@ import Accelerate
 // MARK: - Sine-Cosine
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.sincos(_:sinResult:cosResult:) from Accelerate.")
 public func sincos<L>(_ lhs: L) -> (sin: [Float], cos: [Float]) where L: UnsafeMemoryAccessible, L.Element == Float {
     return withUnsafeMemory(lhs) { lm in
         precondition(lm.stride == 1, "\(#function) does not support strided memory access")
@@ -37,6 +38,7 @@ public func sincos<L>(_ lhs: L) -> (sin: [Float], cos: [Float]) where L: UnsafeM
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.sincos(_:sinResult:cosResult:) from Accelerate.")
 public func sincos<L>(_ lhs: L) -> (sin: [Double], cos: [Double]) where L: UnsafeMemoryAccessible, L.Element == Double {
     return withUnsafeMemory(lhs) { lm in
         precondition(lm.stride == 1, "\(#function) does not support strided memory access")
@@ -53,6 +55,7 @@ public func sincos<L>(_ lhs: L) -> (sin: [Double], cos: [Double]) where L: Unsaf
 // MARK: - Sine
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.sin(_:) from Accelerate.")
 public func sin<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { sinInPlace(&$0) }
 }
@@ -67,6 +70,7 @@ func sinInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.Ele
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.sin(_:) from Accelerate.")
 public func sin<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { sinInPlace(&$0) }
 }
@@ -83,6 +87,7 @@ func sinInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.Ele
 // MARK: - Cosine
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.cos(_:) from Accelerate.")
 public func cos<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { cosInPlace(&$0) }
 }
@@ -97,6 +102,7 @@ func cosInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.Ele
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.cos(_:) from Accelerate.")
 public func cos<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { cosInPlace(&$0) }
 }
@@ -113,6 +119,7 @@ func cosInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.Ele
 // MARK: - Tangent
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.tan(_:) from Accelerate.")
 public func tan<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { tanInPlace(&$0) }
 }
@@ -127,6 +134,7 @@ func tanInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.Ele
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.tan(_:) from Accelerate.")
 public func tan<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { tanInPlace(&$0) }
 }
@@ -143,6 +151,7 @@ func tanInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.Ele
 // MARK: - Arc Sine
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.asin(_:) from Accelerate.")
 public func asin<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { asinInPlace(&$0) }
 }
@@ -157,6 +166,7 @@ func asinInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.asin(_:) from Accelerate.")
 public func asin<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { asinInPlace(&$0) }
 }
@@ -173,6 +183,7 @@ func asinInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 // MARK: - Arc Cosine
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.acos(_:) from Accelerate.")
 public func acos<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { acosInPlace(&$0) }
 }
@@ -187,6 +198,7 @@ func acosInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.acos(_:) from Accelerate.")
 public func acos<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { acosInPlace(&$0) }
 }
@@ -203,6 +215,7 @@ func acosInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 // MARK: - Arc Tangent
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.atan(_:) from Accelerate.")
 public func atan<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { atanInPlace(&$0) }
 }
@@ -217,6 +230,7 @@ func atanInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.atan(_:) from Accelerate.")
 public func atan<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { atanInPlace(&$0) }
 }
@@ -233,6 +247,7 @@ func atanInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 // MARK: - Hyperbolic Sine
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.sinh(_:) from Accelerate.")
 public func sinh<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { sinhInPlace(&$0) }
 }
@@ -247,6 +262,7 @@ func sinhInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.sinh(_:) from Accelerate.")
 public func sinh<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { sinhInPlace(&$0) }
 }
@@ -263,6 +279,7 @@ func sinhInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 // MARK: - Hyperbolic Cosine
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.cosh(_:) from Accelerate.")
 public func cosh<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { coshInPlace(&$0) }
 }
@@ -277,6 +294,7 @@ func coshInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.cosh(_:) from Accelerate.")
 public func cosh<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { coshInPlace(&$0) }
 }
@@ -293,6 +311,7 @@ func coshInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 // MARK: - Hyperbolic Tangent
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.tanh(_:) from Accelerate.")
 public func tanh<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { tanhInPlace(&$0) }
 }
@@ -307,6 +326,7 @@ func tanhInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.tanh(_:) from Accelerate.")
 public func tanh<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { tanhInPlace(&$0) }
 }
@@ -323,6 +343,7 @@ func tanhInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 // MARK: - Inverse Hyperbolic Sine
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.asinh(_:) from Accelerate.")
 public func asinh<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { asinhInPlace(&$0) }
 }
@@ -337,6 +358,7 @@ func asinhInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.E
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.asinh(_:) from Accelerate.")
 public func asinh<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { asinhInPlace(&$0) }
 }
@@ -353,6 +375,7 @@ func asinhInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.E
 // MARK: - Inverse Hyperbolic Cosine
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.acosh(_:) from Accelerate.")
 public func acosh<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { acoshInPlace(&$0) }
 }
@@ -367,6 +390,7 @@ func acoshInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.E
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.acosh(_:) from Accelerate.")
 public func acosh<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { acoshInPlace(&$0) }
 }
@@ -383,6 +407,7 @@ func acoshInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.E
 // MARK: - Inverse Hyperbolic Tangent
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.atanh(_:) from Accelerate.")
 public func atanh<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     return withArray(from: lhs) { atanhInPlace(&$0) }
 }
@@ -397,6 +422,7 @@ func atanhInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.E
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.atanh(_:) from Accelerate.")
 public func atanh<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     return withArray(from: lhs) { atanhInPlace(&$0) }
 }

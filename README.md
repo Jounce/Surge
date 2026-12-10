@@ -50,7 +50,7 @@ To use [Swift Package Manager](https://swift.org/package-manager/) add Surge to 
 let package = Package(
     name: "myproject",
     dependencies: [
-        .package(url: "https://github.com/Jounce/Surge.git", .upToNextMajor(from: "2.3.2")),
+        .package(url: "https://github.com/Jounce/Surge.git", .upToNextMajor(from: "2.4.0")),
     ],
     targets: [
         .target(
@@ -800,6 +800,13 @@ Fast fourier transform functions & operators
 | Arguments | Function | In-Place Function | Operator | In-Place Operator |
 |-----------|----------|-------------------|----------|-------------------|
 | `(Array)` | `fft`    | n/a               | n/a      | n/a               |
+
+The `fft` functions process only the first power-of-two samples of the input.
+For an input of `n` samples,
+they transform the first `2^floor(log2(n))` samples
+and put the absolute values of the remaining samples in the result without transforming them.
+All results are scaled by `2 / n`, where `n` is the full input count.
+To transform the full input, pad it with zeros to a power-of-two length.
 
 ### [Convolution](https://en.wikipedia.org/wiki/Convolution)
 

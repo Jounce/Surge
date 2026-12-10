@@ -359,7 +359,12 @@ class ArithmeticTests: XCTestCase {
 
         let expected = lhs.map { sqrt($0) }
 
-        XCTAssertEqual(actual, expected, accuracy: 1e-8)
+        // Accelerate's vectorized results can differ from the correctly
+        // rounded value. On arm64, `vvsqrtf` can differ by up to two units
+        // in the last place (two Float steps).
+        for (actualValue, expectedValue) in zip(actual, expected) {
+            XCTAssertEqual(actualValue, expectedValue, accuracy: 2 * expectedValue.ulp)
+        }
     }
 
     func test_sqrt_in_place_array_double() {

@@ -22,6 +22,7 @@ import Accelerate
 
 // MARK: - Sum
 
+@available(*, deprecated, message: "Use vDSP.sum(_:) from Accelerate.")
 public func sum<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Element == Float {
     var result: Float = 0.0
     lhs.withUnsafeMemory { xm in
@@ -32,6 +33,7 @@ public func sum<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Element
     return result
 }
 
+@available(*, deprecated, message: "Use vDSP.sum(_:) from Accelerate.")
 public func sum<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Element == Double {
     var result: Double = 0.0
     lhs.withUnsafeMemory { xm in
@@ -44,12 +46,14 @@ public func sum<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Elemen
 
 // MARK: - Sum of Absolute Values
 
+@available(*, deprecated, message: "Use vDSP.sumOfMagnitudes(_:) from Accelerate.")
 public func asum<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Element == Float {
     return lhs.withUnsafeMemory { xm in
         cblas_sasum(numericCast(xm.count), xm.pointer, numericCast(xm.stride))
     }
 }
 
+@available(*, deprecated, message: "Use vDSP.sumOfMagnitudes(_:) from Accelerate.")
 public func asum<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Element == Double {
     return lhs.withUnsafeMemory { xm in
         cblas_dasum(numericCast(xm.count), xm.pointer, numericCast(xm.stride))
@@ -58,6 +62,7 @@ public func asum<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Eleme
 
 // MARK: - Sum of Square Values
 
+@available(*, deprecated, message: "Use vDSP.sumOfSquares(_:) from Accelerate.")
 public func sumsq<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Element == Float {
     var result: Float = 0
     lhs.withUnsafeMemory { xm in
@@ -68,6 +73,7 @@ public func sumsq<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Eleme
     return result
 }
 
+@available(*, deprecated, message: "Use vDSP.sumOfSquares(_:) from Accelerate.")
 public func sumsq<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Element == Double {
     var result: Double = 0
     lhs.withUnsafeMemory { xm in
@@ -80,6 +86,7 @@ public func sumsq<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Elem
 
 // MARK: - Maximum
 
+@available(*, deprecated, message: "Use vDSP.maximum(_:) from Accelerate.")
 public func max<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Element == Float {
     var result: Float = 0.0
     lhs.withUnsafeMemory { xm in
@@ -90,6 +97,7 @@ public func max<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Element
     return result
 }
 
+@available(*, deprecated, message: "Use vDSP.maximum(_:) from Accelerate.")
 public func max<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Element == Double {
     var result: Double = 0.0
     lhs.withUnsafeMemory { xm in
@@ -102,6 +110,7 @@ public func max<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Elemen
 
 // MARK: - Minimum
 
+@available(*, deprecated, message: "Use vDSP.minimum(_:) from Accelerate.")
 public func min<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Element == Float {
     var result: Float = 0.0
     lhs.withUnsafeMemory { xm in
@@ -112,6 +121,7 @@ public func min<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Element
     return result
 }
 
+@available(*, deprecated, message: "Use vDSP.minimum(_:) from Accelerate.")
 public func min<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Element == Double {
     var result: Double = 0.0
     lhs.withUnsafeMemory { xm in
@@ -124,6 +134,7 @@ public func min<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Elemen
 
 // MARK: - Mean
 
+@available(*, deprecated, message: "Use vDSP.mean(_:) from Accelerate.")
 public func mean<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Element == Float {
     var result: Float = 0.0
     lhs.withUnsafeMemory { xm in
@@ -134,6 +145,7 @@ public func mean<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Elemen
     return result
 }
 
+@available(*, deprecated, message: "Use vDSP.mean(_:) from Accelerate.")
 public func mean<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Element == Double {
     var result: Double = 0.0
     lhs.withUnsafeMemory { xm in
@@ -146,6 +158,7 @@ public func mean<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Eleme
 
 // MARK: - Mean of Magnitudes
 
+@available(*, deprecated, message: "Use vDSP.meanMagnitude(_:) from Accelerate.")
 public func meamg<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Element == Float {
     var result: Float = 0.0
     lhs.withUnsafeMemory { xm in
@@ -156,6 +169,7 @@ public func meamg<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Eleme
     return result
 }
 
+@available(*, deprecated, message: "Use vDSP.meanMagnitude(_:) from Accelerate.")
 public func meamg<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Element == Double {
     var result: Double = 0.0
     lhs.withUnsafeMemory { xm in
@@ -168,6 +182,7 @@ public func meamg<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Elem
 
 // MARK: - Mean of Squares
 
+@available(*, deprecated, message: "Use vDSP.meanSquare(_:) from Accelerate.")
 public func measq<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Element == Float {
     var result: Float = 0.0
     lhs.withUnsafeMemory { xm in
@@ -178,6 +193,7 @@ public func measq<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Eleme
     return result
 }
 
+@available(*, deprecated, message: "Use vDSP.meanSquare(_:) from Accelerate.")
 public func measq<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Element == Double {
     var result: Double = 0.0
     lhs.withUnsafeMemory { xm in
@@ -190,6 +206,7 @@ public func measq<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Elem
 
 // MARK: - Root Mean of Squares
 
+@available(*, deprecated, message: "Use vDSP.rootMeanSquare(_:) from Accelerate.")
 public func rmsq<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Element == Float {
     var result: Float = 0.0
     lhs.withUnsafeMemory { xm in
@@ -200,6 +217,7 @@ public func rmsq<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Elemen
     return result
 }
 
+@available(*, deprecated, message: "Use vDSP.rootMeanSquare(_:) from Accelerate.")
 public func rmsq<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Element == Double {
     var result: Double = 0.0
     lhs.withUnsafeMemory { xm in
@@ -241,11 +259,13 @@ public func variance<L>(_ lhs: L, mean: Double) -> Double where L: UnsafeMemoryA
 // MARK: - Standard Deviation
 
 /// Computes the standard deviation, a measure of the spread of deviation.
+@available(*, deprecated, message: "Use vDSP.standardDeviation(_:) from Accelerate (requires macOS 15, iOS 18, tvOS 18, or watchOS 11).")
 public func std<L>(_ lhs: L) -> Float where L: UnsafeMemoryAccessible, L.Element == Float {
     return sqrt(variance(lhs))
 }
 
 /// Computes the standard deviation, a measure of the spread of deviation.
+@available(*, deprecated, message: "Use vDSP.standardDeviation(_:) from Accelerate (requires macOS 15, iOS 18, tvOS 18, or watchOS 11).")
 public func std<L>(_ lhs: L) -> Double where L: UnsafeMemoryAccessible, L.Element == Double {
     return sqrt(variance(lhs))
 }

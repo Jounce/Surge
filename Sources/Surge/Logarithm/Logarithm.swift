@@ -23,6 +23,7 @@ import Accelerate
 // MARK: - Base-e Logarithm
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.log(_:) from Accelerate (requires macOS 11, iOS 14, tvOS 14, or watchOS 7).")
 public func log<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     var results = Array(lhs)
     logInPlace(&results)
@@ -30,6 +31,7 @@ public func log<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Eleme
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.log(_:) from Accelerate (requires macOS 11, iOS 14, tvOS 14, or watchOS 7).")
 public func log<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     var results = Array(lhs)
     logInPlace(&results)
@@ -59,6 +61,7 @@ func logInPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.Ele
 // MARK: - Base-2 Logarithm
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.log2(_:) from Accelerate.")
 public func log2<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     var results = Array(lhs)
     log2InPlace(&results)
@@ -66,6 +69,7 @@ public func log2<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Elem
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.log2(_:) from Accelerate.")
 public func log2<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     var results = Array(lhs)
     log2InPlace(&results)
@@ -95,6 +99,7 @@ func log2InPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.El
 // MARK: - Base-10 Logarithm
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.log10(_:) from Accelerate.")
 public func log10<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     var results = Array(lhs)
     log10InPlace(&results)
@@ -102,6 +107,7 @@ public func log10<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Ele
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.log10(_:) from Accelerate.")
 public func log10<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     var results = Array(lhs)
     log10InPlace(&results)
@@ -131,6 +137,7 @@ func log10InPlace<L>(_ lhs: inout L) where L: UnsafeMutableMemoryAccessible, L.E
 // MARK: - Logarithmic Exponentiation
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.logb(_:) from Accelerate.")
 public func logb<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Element == Float {
     var results = Array(lhs)
     logbInPlace(&results)
@@ -138,6 +145,7 @@ public func logb<L>(_ lhs: L) -> [Float] where L: UnsafeMemoryAccessible, L.Elem
 }
 
 /// - Warning: does not support memory stride (assumes stride is 1).
+@available(*, deprecated, message: "Use vForce.logb(_:) from Accelerate.")
 public func logb<L>(_ lhs: L) -> [Double] where L: UnsafeMemoryAccessible, L.Element == Double {
     var results = Array(lhs)
     logbInPlace(&results)
